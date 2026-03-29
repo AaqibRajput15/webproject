@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/masjidconnect/public_html
+    - /bin/cp -rf * $DEPLOYPATH
+    - /bin/cp .env.local $DEPLOYPATH/ || true
+    - /bin/cp .gitignore $DEPLOYPATH/ || true
+    - /bin/rm -rf $DEPLOYPATH/.git
+    - /bin/rm -rf $DEPLOYPATH/node_modules
+    - /bin/rm -rf $DEPLOYPATH/.next
